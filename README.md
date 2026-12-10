@@ -6,6 +6,8 @@ Select several actors whose Location, Rotation or Scale differ, type `+10`, `*2`
 field, and each actor's **own** value is updated. Without the plugin the field shows "Multiple Values" and
 typing a number overwrites every actor with the same number.
 
+![Operator cheat sheet with two actors](docs/images/operators.svg)
+
 | You type | Each selected actor becomes |
 |----------|-----------------------------|
 | `+100`   | its value + 100 |
@@ -18,7 +20,26 @@ typing a number overwrites every actor with the same number.
 
 Dividing or taking the modulo by zero is rejected with a log warning and changes nothing.
 
+![Before and after: the same +50 with and without the plugin](docs/images/before-after.svg)
+
 New here? Read the friendly version: **[Why this exists](docs/WHY.md)**.
+
+## See it
+
+Select several actors that differ and the stock panel shows **Multiple Values**. That is exactly where the plugin
+steps in:
+
+![Two actors selected: the Transform fields show Multiple Values](docs/images/multiple-values.png)
+
+Type an operator and a number, press Enter:
+
+![Typing +100 into the Location X field of two selected actors](docs/images/typing-operator.png)
+
+Everything else looks like the stock Transform section you already know:
+
+![The Transform section for one actor](docs/images/transform-panel.png)
+
+![The Location dropdown with Relative and World](docs/images/location-dropdown.png)
 
 ## Features
 
@@ -84,6 +105,8 @@ TransformMath.ReplaceNativeTransform 0
 - Another plugin that restyles Details widgets can leave the Details panel blank in 5.8; disable it to use this one.
 
 ## How it works
+
+![What happens when you press Enter](docs/images/how-it-works.svg)
 
 The plugin registers a handler on the public `OnExtendActorDetails` delegate, hides the stock Transform category
 (`TransformCommon`) and adds its own rows. The numeric boxes use a custom type interface that spots a leading

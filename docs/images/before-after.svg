@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="420" rx="14" fill="#1b1d22"/>
+  <text x="450" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">You select 4 pillars at different heights and type  +50  in Z</text>
+
+  <!-- BEFORE -->
+  <text x="225" y="85" text-anchor="middle" font-size="18" font-weight="700" fill="#ff6b6b">Without the plugin</text>
+  <line x1="40" y1="340" x2="410" y2="340" stroke="#555" stroke-width="2"/>
+  <g fill="#ff6b6b" opacity="0.9">
+    <rect x="70"  y="260" width="36" height="80"/>
+    <rect x="145" y="220" width="36" height="120"/>
+    <rect x="220" y="290" width="36" height="50"/>
+    <rect x="295" y="240" width="36" height="100"/>
+  </g>
+  <text x="225" y="372" text-anchor="middle" font-size="14" fill="#bbb">Heights before: 80 · 120 · 50 · 100</text>
+  <text x="225" y="396" text-anchor="middle" font-size="15" fill="#ff9d9d">Everyone gets the SAME value. Row flattened. 😬</text>
+
+  <!-- AFTER -->
+  <text x="675" y="85" text-anchor="middle" font-size="18" font-weight="700" fill="#5ee09a">With Transform Math</text>
+  <line x1="490" y1="340" x2="860" y2="340" stroke="#555" stroke-width="2"/>
+  <g fill="#5ee09a" opacity="0.9">
+    <rect x="520" y="210" width="36" height="130"/>
+    <rect x="595" y="170" width="36" height="170"/>
+    <rect x="670" y="240" width="36" height="100"/>
+    <rect x="745" y="190" width="36" height="150"/>
+  </g>
+  <g fill="#bff5d6" font-size="14" text-anchor="middle">
+    <text x="538" y="200">130</text><text x="613" y="160">170</text>
+    <text x="688" y="230">100</text><text x="763" y="180">150</text>
+  </g>
+  <text x="675" y="372" text-anchor="middle" font-size="14" fill="#bbb">Each one: its own height + 50</text>
+  <text x="675" y="396" text-anchor="middle" font-size="15" fill="#8ff0bd">Your row keeps its personality. 😊</text>
+</svg>

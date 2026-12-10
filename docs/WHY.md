@@ -20,6 +20,10 @@ at a time."
 
 Forty actors. Three axes. You see where this is going.
 
+Here's what that looks like in the editor. Two actors selected, and the boxes just shrug:
+
+![Two actors selected: the Transform fields show Multiple Values](images/multiple-values.png)
+
 ## Why it happens (it's not you)
 
 When values differ, the box has no single number to do maths *on*. "Multiple Values" isn't a number, so Unreal
@@ -35,7 +39,15 @@ It teaches the box to hear what you meant.
 Select your 40 actors. Type `+50` in Z. Press Enter. Each pillar goes up by 50 **from wherever it was standing**.
 The tall one stays taller. The short one stays shorter. Your row keeps its personality.
 
+![Before and after: the same +50 with and without the plugin](images/before-after.svg)
+
+Same box, same `+100`, just typed in and ready to go:
+
+![Typing +100 into the Location X field](images/typing-operator.png)
+
 That's it. That's the whole trick. The same goes for the rest of the operators:
+
+![Operator cheat sheet with two actors](images/operators.svg)
 
 | You type | Every actor does this to *its own* value |
 |----------|------------------------------------------|
@@ -53,6 +65,12 @@ And you can get fancy: `+2*3` adds 6. The box does the maths before the plugin e
 Nope, and that was the point. The Transform section looks like the one you already know: the red/green/blue axis
 strips, the little reset arrows, the Relative/World dropdown, the scale lock, even the Mobility buttons. You
 won't be learning a new panel. You'll just notice one day that the thing you always wished worked... works.
+
+![The Transform section for one actor, looking like stock Unreal](images/transform-panel.png)
+
+And here's the quick tour of what happens behind the curtain when you press Enter:
+
+![What happens when you press Enter](images/how-it-works.svg)
 
 Single actor selected? Behaves exactly as before. Everything the same value? Same as before. The plugin only
 steps in when your boxes say "Multiple Values", which is exactly the moment you needed help.
