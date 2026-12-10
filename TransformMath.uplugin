@@ -1,0 +1,23 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0.0",
+	"FriendlyName": "Transform Math",
+	"Description": "Type + - * / % in the Details Transform fields of several selected actors and it is applied to each object's own value, even when the values differ.",
+	"Category": "Editor",
+	"CreatedBy": "pishabh625",
+	"CreatedByURL": "https://github.com/pishabh625",
+	"DocsURL": "https://github.com/pishabh625/TransformMath#readme",
+	"SupportURL": "https://github.com/pishabh625/TransformMath/issues",
+	"EngineVersion": "5.8.0",
+	"CanContainContent": false,
+	"IsBetaVersion": false,
+	"SupportedTargetPlatforms": [ "Win64" ],
+	"Modules": [
+		{
+			"Name": "TransformMathEditor",
+			"Type": "Editor",
+			"LoadingPhase": "PostEngineInit"
+		}
+	]
+}
