@@ -10,6 +10,8 @@
 #include "Editor.h"
 #include "Engine/Light.h"
 #include "Framework/MultiBox/MultiBoxBuilder.h"
+#include "HAL/PlatformApplicationMisc.h"
+#include "Misc/Parse.h"
 #include "HAL/IConsoleManager.h"
 #include "Math/UnitConversion.h"
 #include "Styling/AppStyle.h"
@@ -251,14 +253,63 @@ namespace
 			.OnZBeginSliderMovement_Lambda([Z] { Z->OnBeginSlider(); }).OnZEndSliderMovement_Lambda([Z](double V) { Z->OnEndSlider(V); });
 	}
 
+	// Clipboard text uses the engine's own struct text format, so it round-trips with stock Transform rows.
+	const TCHAR* const AxisNames[3][3] = { { TEXT("X="), TEXT("Y="), TEXT("Z=") }, { TEXT("Roll="), TEXT("Pitch="), TEXT("Yaw=") }, { TEXT("X="), TEXT("Y="), TEXT("Z=") } };
+
+	FString CopyText(ETransformChannel Ch)
+	{
+		const FVector V = FTransformMath::GetState(Ch).Value;
+		if (Ch == ETransformChannel::Rotation) { return FString::Printf(TEXT("(Pitch=%f,Yaw=%f,Roll=%f)"), V.Y, V.Z, V.X); }
+		return FString::Printf(TEXT("(X=%f,Y=%f,Z=%f)"), V.X, V.Y, V.Z);
+	}
+
+	void PasteText(ETransformChannel Ch)
+	{
+		FString Text;
+		FPlatformApplicationMisc::ClipboardPaste(Text);
+		for (int32 Axis = 0; Axis < 3; ++Axis)
+		{
+			double Value;
+			if (!FParse::Value(*Text, AxisNames[(int32)Ch][Axis], Value)) { continue; } // axes missing from the text are left alone
+			bool bAxis[3] = { false, false, false };
+			bAxis[Axis] = true;
+			FVector V = FVector::ZeroVector;
+			V[Axis] = Value;
+			FTransformMath::ApplyToSelection(Ch, EMathOp::Set, V, bAxis, false);
+		}
+	}
+
+	void MirrorScale(int32 Axis)
+	{
+		bool bAxis[3] = { false, false, false };
+		bAxis[Axis] = true;
+		FVector V = FVector::ZeroVector;
+		V[Axis] = -1.0;
+		FTransformMath::ApplyToSelection(ETransformChannel::Scale, EMathOp::Multiply, V, bAxis, false);
+	}
+
 	void AddRow(IDetailCategoryBuilder& Cat, ETransformChannel Ch, const FText& Name)
 	{
-		Cat.AddCustomRow(Name)
-		.NameContent()[ MakeNameWidget(Ch, Name) ]
+		FDetailWidgetRow& Row = Cat.AddCustomRow(Name);
+		Row.NameContent()[ MakeNameWidget(Ch, Name) ]
 		.ValueContent().MinDesiredWidth(375.f).MaxDesiredWidth(375.f)[ MakeValueWidget(Ch) ]
 		.OverrideResetToDefault(FResetToDefaultOverride::Create(
 			TAttribute<bool>::CreateLambda([Ch] { const FChannelState& S = CachedState(Ch); return S.NumTargets > 0 && !S.bAllDefault; }),
-			FSimpleDelegate::CreateLambda([Ch] { FTransformMath::ResetChannel(Ch); })));
+			FSimpleDelegate::CreateLambda([Ch] { FTransformMath::ResetChannel(Ch); })))
+		.CopyAction(FUIAction(FExecuteAction::CreateLambda([Ch] { FPlatformApplicationMisc::ClipboardCopy(*CopyText(Ch)); }),
+			FCanExecuteAction::CreateLambda([Ch] { return CachedState(Ch).NumTargets > 0; })))
+		.PasteAction(FUIAction(FExecuteAction::CreateLambda([Ch] { PasteText(Ch); }),
+			FCanExecuteAction::CreateLambda([Ch] { return CachedState(Ch).NumTargets > 0; })));
+
+		if (Ch == ETransformChannel::Scale)
+		{
+			static const TCHAR* const Labels[3] = { TEXT("Mirror X"), TEXT("Mirror Y"), TEXT("Mirror Z") };
+			for (int32 Axis = 0; Axis < 3; ++Axis)
+			{
+				Row.AddCustomContextMenuAction(FUIAction(FExecuteAction::CreateLambda([Axis] { MirrorScale(Axis); })), FText::FromString(Labels[Axis]),
+					LOCTEXT("MirrorTip", "Flip the sign of this scale axis on every selected object."));
+			}
+		}
 	}
 
 	void Extend(IDetailLayoutBuilder& Builder, const FGetSelectedActors& GetActors)

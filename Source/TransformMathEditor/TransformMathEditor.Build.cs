@@ -6,6 +6,6 @@ public class TransformMathEditor : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine" });
-		PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore", "InputCore", "UnrealEd", "PropertyEditor", "DetailCustomizations", "WorkspaceMenuStructure" });
+		PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore", "InputCore", "ApplicationCore", "UnrealEd", "PropertyEditor", "DetailCustomizations", "WorkspaceMenuStructure" });
 	}
 }

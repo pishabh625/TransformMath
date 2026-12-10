@@ -1,7 +1,7 @@
 {
 	"FileVersion": 3,
 	"Version": 1,
-	"VersionName": "1.0.0",
+	"VersionName": "1.1.0",
 	"FriendlyName": "Transform Math",
 	"Description": "Type + - * / % in the Details Transform fields of several selected actors and it is applied to each object's own value, even when the values differ.",
 	"Category": "Editor",

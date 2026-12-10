@@ -89,7 +89,7 @@ I'd rather tell you now than have you find out later:
 
 - Rotation maths is done on the plain Euler numbers (Roll, Pitch, Yaw). Adding to a single axis is lovely.
   Multiplying several axes at once can surprise you. That's just how Euler angles are.
-- A couple of extras from the stock panel aren't copied yet, like the right-click scale mirror menu.
+- The Mobility buttons always offer all three choices, while stock Unreal hides some for certain actor types.
 - It's built and tested on Unreal Engine 5.8 on Windows. Other versions might work. I just can't promise.
 
 ## Try it in 30 seconds

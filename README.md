@@ -48,6 +48,7 @@ Everything else looks like the stock Transform section you already know:
 - Location, Rotation and Scale, each axis independently.
 - One undo step per edit, however many actors are selected.
 - Selected components take priority over their actors.
+- Right-click a row for **Copy** / **Paste** (works on every selected object), and on Scale for **Mirror X / Y / Z**.
 - Also adds a dockable **Transform Math** panel (Window → Developer Tools → Misc) with explicit channel,
   operator, axis and World-space controls.
 - Editor-only module: nothing is added to packaged games.
@@ -98,8 +99,8 @@ TransformMath.ReplaceNativeTransform 0
 
 ## Known limitations
 
-- The right-click per-axis scale mirror menu and copy/paste on the Transform rows are not replicated.
-- Mobility always offers Static / Stationary / Movable; stock Unreal restricts the choices per actor type.
+- Mobility always offers Static / Stationary / Movable; stock Unreal restricts the choices for some actor types.
+  The code that decides this is not in the engine headers, so it could not be copied faithfully.
 - Rotation arithmetic works on Euler angles, so `*` and `/` on several axes at once can give surprising results.
 - The scale lock keeps each object's own proportions rather than matching stock behaviour exactly.
 - Another plugin that restyles Details widgets can leave the Details panel blank in 5.8; disable it to use this one.
