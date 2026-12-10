@@ -101,7 +101,7 @@ TransformMath.ReplaceNativeTransform 0
 
 - Mobility always offers Static / Stationary / Movable; stock Unreal restricts the choices for some actor types.
   The code that decides this is not in the engine headers, so it could not be copied faithfully.
-- Rotation arithmetic works on Euler angles, so `*` and `/` on several axes at once can give surprising results.
+- Rotation arithmetic is done on the Roll / Pitch / Yaw numbers you see in the fields, exactly like typing maths into a stock rotation field (by design). It is not a rotate-by-angle operation, so `*` and `/` across several axes can give surprising orientations.
 - The scale lock keeps each object's own proportions rather than matching stock behaviour exactly.
 - Another plugin that restyles Details widgets can leave the Details panel blank in 5.8; disable it to use this one.
 

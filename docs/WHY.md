@@ -87,8 +87,7 @@ steps in when your boxes say "Multiple Values", which is exactly the moment you 
 
 I'd rather tell you now than have you find out later:
 
-- Rotation maths is done on the plain Euler numbers (Roll, Pitch, Yaw). Adding to a single axis is lovely.
-  Multiplying several axes at once can surprise you. That's just how Euler angles are.
+- Rotation maths is done on the plain Roll / Pitch / Yaw numbers in the boxes, just like typing maths into a stock rotation field. `+10` adds 10 to that number. It is not a "rotate by 10 degrees" tool, so multiplying several axes at once can surprise you. That is by design.
 - The Mobility buttons always offer all three choices, while stock Unreal hides some for certain actor types.
 - It's built and tested on Unreal Engine 5.8 on Windows. Other versions might work. I just can't promise.
 
